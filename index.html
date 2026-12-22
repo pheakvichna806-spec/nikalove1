@@ -1,0 +1,599 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0" />
+  <title>Secret Christmas Surprise 🔐🎄</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,700;0,800;1,700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-dark: #060d14;
+      --bg-mid: #102636;
+      --accent-red: #ff3b6b;
+      --accent-gold: #ffd166;
+      --accent-mint: #2ee6b5;
+      --glass-bg: rgba(14, 26, 38, 0.76);
+      --glass-border: rgba(255, 255, 255, 0.16);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      min-height: 100dvh;
+      font-family: 'Poppins', sans-serif;
+      background:
+        radial-gradient(circle at 20% 15%, rgba(255, 59, 107, 0.22), transparent 42%),
+        radial-gradient(circle at 80% 20%, rgba(255, 209, 102, 0.2), transparent 45%),
+        radial-gradient(circle at 50% 85%, rgba(46, 230, 181, 0.14), transparent 50%),
+        linear-gradient(165deg, var(--bg-mid) 0%, var(--bg-dark) 75%);
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: clamp(14px, 4vw, 36px);
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    /* Twinkling stars */
+    .star {
+      position: fixed;
+      border-radius: 50%;
+      background: #fff;
+      pointer-events: none;
+      z-index: 0;
+      animation: twinkle var(--dur, 3s) ease-in-out infinite alternate;
+    }
+
+    @keyframes twinkle {
+      from { opacity: 0.15; transform: scale(0.8); }
+      to { opacity: 0.9; transform: scale(1.25); }
+    }
+
+    /* Falling snow */
+    .snowflake {
+      position: fixed;
+      top: -24px;
+      color: rgba(255, 255, 255, 0.9);
+      user-select: none;
+      pointer-events: none;
+      z-index: 1;
+      text-shadow: 0 0 8px rgba(255, 255, 255, 0.5);
+      animation: fall linear forwards;
+    }
+
+    @keyframes fall {
+      to {
+        transform: translateY(110dvh) rotate(360deg);
+      }
+    }
+
+    /* Top lights */
+    .lights {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      display: flex;
+      justify-content: space-around;
+      padding: 8px clamp(6px, 2vw, 18px);
+      z-index: 2;
+      pointer-events: none;
+    }
+
+    .lights::before {
+      content: "";
+      position: absolute;
+      top: 7px;
+      left: 0;
+      right: 0;
+      height: 2px;
+      background: rgba(255, 255, 255, 0.22);
+    }
+
+    .bulb {
+      width: clamp(10px, 2.2vw, 15px);
+      height: clamp(16px, 3.4vw, 22px);
+      border-radius: 50% 50% 45% 45%;
+      animation: blink 1.3s infinite alternate;
+    }
+
+    .bulb:nth-child(4n+1) { background: #ff3b6b; box-shadow: 0 0 14px #ff3b6b; animation-delay: 0s; }
+    .bulb:nth-child(4n+2) { background: #ffd166; box-shadow: 0 0 14px #ffd166; animation-delay: 0.32s; }
+    .bulb:nth-child(4n+3) { background: #2ee6b5; box-shadow: 0 0 14px #2ee6b5; animation-delay: 0.64s; }
+    .bulb:nth-child(4n+4) { background: #4cc9f0; box-shadow: 0 0 14px #4cc9f0; animation-delay: 0.96s; }
+
+    @keyframes blink {
+      from { opacity: 0.35; transform: scale(0.92); }
+      to { opacity: 1; transform: scale(1.1); }
+    }
+
+    /* Main container */
+    .wrapper {
+      position: relative;
+      z-index: 3;
+      width: 100%;
+      max-width: min(680px, 100%);
+      animation: cardEnter 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    @keyframes cardEnter {
+      from { opacity: 0; transform: translateY(26px) scale(0.96); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    .card {
+      position: relative;
+      width: 100%;
+      background: var(--glass-bg);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid var(--glass-border);
+      border-radius: clamp(24px, 4vw, 36px);
+      padding: clamp(28px, 6vw, 52px) clamp(20px, 5vw, 46px);
+      text-align: center;
+      box-shadow:
+        0 28px 80px rgba(0, 0, 0, 0.65),
+        inset 0 1px 0 rgba(255, 255, 255, 0.22);
+      overflow: hidden;
+    }
+
+    .card::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 12%;
+      right: 12%;
+      height: 3px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, transparent, var(--accent-gold), var(--accent-red), var(--accent-mint), transparent);
+    }
+
+    .hero-icon {
+      font-size: clamp(4rem, 11.5vw, 5.8rem);
+      line-height: 1.05;
+      margin-bottom: clamp(12px, 2.5vw, 18px);
+      display: inline-block;
+      animation: floatIcon 3.2s ease-in-out infinite;
+      filter: drop-shadow(0 8px 24px rgba(255, 209, 102, 0.45));
+    }
+
+    @keyframes floatIcon {
+      0%, 100% { transform: translateY(0) rotate(-2deg); }
+      50% { transform: translateY(-9px) rotate(2deg); }
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: clamp(0.72rem, 2.2vw, 0.85rem);
+      font-weight: 600;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      padding: 7px 16px;
+      border-radius: 999px;
+      background: rgba(255, 59, 107, 0.18);
+      border: 1px solid rgba(255, 59, 107, 0.45);
+      color: #ffa6be;
+      margin-bottom: clamp(12px, 2.5vw, 18px);
+    }
+
+    h1 {
+      font-family: 'Playfair Display', serif;
+      font-weight: 800;
+      font-size: clamp(2rem, 7.2vw, 3.45rem);
+      line-height: 1.14;
+      background: linear-gradient(135deg, #fff3b0 0%, #ffd166 45%, #ff9ebb 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: clamp(8px, 2vw, 14px);
+    }
+
+    .subtitle {
+      font-size: clamp(0.98rem, 3.5vw, 1.2rem);
+      color: #e6f0f7;
+      margin-bottom: clamp(20px, 4vw, 28px);
+    }
+
+    /* Password Form */
+    .pw-form {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      max-width: 440px;
+      margin: 0 auto;
+    }
+
+    .pw-input-wrap {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    .pw-input {
+      width: 100%;
+      padding: clamp(15px, 3.8vw, 19px) 52px clamp(15px, 3.8vw, 19px) 20px;
+      border-radius: clamp(14px, 3vw, 20px);
+      border: 1.5px solid rgba(255, 255, 255, 0.22);
+      background: rgba(6, 13, 20, 0.65);
+      color: #ffffff;
+      font-family: 'Poppins', sans-serif;
+      font-size: clamp(1rem, 3.8vw, 1.18rem);
+      font-weight: 600;
+      letter-spacing: 2px;
+      outline: none;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .pw-input::placeholder {
+      letter-spacing: 0.5px;
+      font-weight: 400;
+      color: rgba(255, 255, 255, 0.45);
+    }
+
+    .pw-input:focus {
+      border-color: var(--accent-gold);
+      box-shadow: 0 0 0 4px rgba(255, 209, 102, 0.18);
+    }
+
+    .toggle-eye {
+      position: absolute;
+      right: 12px;
+      background: transparent;
+      border: none;
+      color: rgba(255, 255, 255, 0.75);
+      font-size: 1.25rem;
+      cursor: pointer;
+      padding: 6px;
+      border-radius: 10px;
+      touch-action: manipulation;
+    }
+
+    .toggle-eye:hover {
+      color: #fff;
+      background: rgba(255, 255, 255, 0.08);
+    }
+
+    .btn {
+      width: 100%;
+      border: none;
+      outline: none;
+      cursor: pointer;
+      padding: clamp(15px, 4vw, 19px) clamp(20px, 5vw, 28px);
+      border-radius: clamp(16px, 3.5vw, 22px);
+      font-family: 'Poppins', sans-serif;
+      font-size: clamp(1rem, 3.8vw, 1.18rem);
+      font-weight: 700;
+      color: #ffffff;
+      background: linear-gradient(135deg, #ff3b6b 0%, #e11d48 55%, #be123c 100%);
+      box-shadow: 0 14px 34px rgba(255, 59, 107, 0.45);
+      transition: transform 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease;
+      touch-action: manipulation;
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 18px 40px rgba(255, 59, 107, 0.62);
+      filter: brightness(1.05);
+    }
+
+    .btn:active {
+      transform: scale(0.98);
+    }
+
+    .hint-row {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-top: 4px;
+    }
+
+    .hint-btn {
+      background: rgba(255, 209, 102, 0.14);
+      border: 1px solid rgba(255, 209, 102, 0.38);
+      color: #ffe58f;
+      font-family: 'Poppins', sans-serif;
+      font-size: clamp(0.82rem, 3vw, 0.92rem);
+      font-weight: 600;
+      padding: 7px 14px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: background 0.2s ease;
+    }
+
+    .hint-btn:hover {
+      background: rgba(255, 209, 102, 0.24);
+    }
+
+    .feedback-msg {
+      min-height: 24px;
+      font-size: clamp(0.88rem, 3.2vw, 1rem);
+      font-weight: 600;
+      color: #ff8fa3;
+    }
+
+    .feedback-msg.hint-active {
+      color: #ffe58f;
+    }
+
+    .shake {
+      animation: shakeX 0.42s ease;
+    }
+
+    @keyframes shakeX {
+      0%, 100% { transform: translateX(0); }
+      20% { transform: translateX(-10px); }
+      40% { transform: translateX(10px); }
+      60% { transform: translateX(-7px); }
+      80% { transform: translateX(7px); }
+    }
+
+    /* Unlocked Surprise View */
+    .hidden {
+      display: none !important;
+    }
+
+    .message-box {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-left: 4px solid var(--accent-red);
+      border-radius: clamp(16px, 3vw, 22px);
+      padding: clamp(18px, 4vw, 26px);
+      text-align: left;
+      font-size: clamp(0.98rem, 3.5vw, 1.14rem);
+      line-height: 1.8;
+      color: #f8fafc;
+      margin-bottom: clamp(22px, 4.5vw, 32px);
+    }
+
+    .surprise-box {
+      display: none;
+      margin-top: clamp(20px, 4vw, 28px);
+      padding: clamp(20px, 4.5vw, 30px);
+      border-radius: clamp(18px, 3.5vw, 24px);
+      background: linear-gradient(145deg, rgba(255, 209, 102, 0.16), rgba(255, 59, 107, 0.18));
+      border: 1px solid rgba(255, 209, 102, 0.5);
+      animation: revealBox 0.55s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .surprise-box.show {
+      display: block;
+    }
+
+    @keyframes revealBox {
+      from { opacity: 0; transform: translateY(14px) scale(0.97); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    .gift-row {
+      font-size: clamp(2.4rem, 8vw, 3.4rem);
+      margin-bottom: 10px;
+      letter-spacing: 6px;
+    }
+
+    .surprise-text {
+      font-size: clamp(1rem, 3.6vw, 1.18rem);
+      font-weight: 600;
+      line-height: 1.75;
+      color: #fff4c7;
+    }
+
+    .heart-burst {
+      position: fixed;
+      pointer-events: none;
+      font-size: clamp(22px, 5.5vw, 30px);
+      z-index: 20;
+      animation: burstUp 1.5s ease-out forwards;
+    }
+
+    @keyframes burstUp {
+      0% { opacity: 1; transform: translateY(0) scale(0.75) rotate(0deg); }
+      100% { opacity: 0; transform: translateY(-130px) scale(1.45) rotate(22deg); }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top Christmas lights -->
+  <div class="lights" id="lights"></div>
+
+  <main class="wrapper">
+    <!-- 1. LOCK SCREEN -->
+    <section class="card" id="lockScreen" aria-label="Password Protected Christmas Card">
+      <div class="hero-icon">🔐</div>
+      <div class="badge">🎄 Locked Christmas Gift 🎄</div>
+
+      <!-- Edit lock title/subtitle here -->
+      <h1>Enter Password, Kmab</h1>
+      <p class="subtitle">dak pw oy trv ban jol kert ❤️❄️</p>
+
+      <form class="pw-form" id="pwForm">
+        <div class="pw-input-wrap">
+          <input
+            type="password"
+            id="pwInput"
+            class="pw-input"
+            placeholder="sl mab jm hx ❤️ "
+            autocomplete="off"
+            required
+          />
+          <button type="button" class="toggle-eye" id="toggleEye" aria-label="Show or hide password">
+            👁️
+          </button>
+        </div>
+
+        <button type="submit" class="btn">🔓 Unlock My Surprise</button>
+
+        <div class="hint-row">
+          <button type="button" class="hint-btn" id="hintBtn">💡 Need a Hint?</button>
+        </div>
+
+        <p class="feedback-msg" id="feedbackMsg" role="status"></p>
+      </form>
+    </section>
+
+    <!-- 2. UNLOCKED SURPRISE CARD -->
+    <section class="card hidden" id="surpriseScreen" aria-label="Unlocked Christmas Surprise">
+      <div class="hero-icon">🎄</div>
+      <div class="badge">✨ Unlocked With Love ✨</div>
+
+      <!-- Edit your partner's name here -->
+      <h1>Merry Christmas, My Love</h1>
+      <p class="subtitle">You guessed it! Here is your Christmas letter ❤️❄️</p>
+
+      <!-- Edit your love letter here -->
+      <div class="message-box">
+        Happy Merry Christmas, som jun por oy mab jea ss b somrach nv ahvey del ban pratna . hx jun por oy e mab ng hark kan tea sart tv sart tv  🎄💖✨
+      </div>
+
+      <button class="btn" id="openGiftBtn" type="button">
+        🎁 ចុចមក som therb 10 skert
+      </button>
+
+      <!-- Edit your final gift message here -->
+      <div class="surprise-box" id="surpriseBox">
+        <div class="gift-row">🧸🍫💐</div>
+        <p class="surprise-text" id="surpriseText"></p>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    // ==========================================
+    // CUSTOMIZE YOUR PASSWORD & HINT HERE
+    // ==========================================
+    const SECRET_PASSWORD = "love"; // Change this to your password (case-insensitive)
+    const PASSWORD_HINT = "Hint: What do I always call you or feel for you? 💕";
+    const EXTRA_GIFT_MSG =
+      "kom khg b jren pek srok klo ors hx nham by pherk terk jren jren merl thea sokpheap kom oy chue love u NIKA (hav mab) ❤️🎄";
+
+    // 1. Twinkling stars
+    for (let i = 0; i < 36; i++) {
+      const star = document.createElement('div');
+      star.className = 'star';
+      const size = (Math.random() * 2.5 + 1.2).toFixed(1) + 'px';
+      star.style.width = size;
+      star.style.height = size;
+      star.style.left = Math.random() * 100 + 'vw';
+      star.style.top = Math.random() * 85 + 'vh';
+      star.style.setProperty('--dur', (Math.random() * 2.5 + 1.8).toFixed(1) + 's');
+      star.style.animationDelay = (Math.random() * 2).toFixed(1) + 's';
+      document.body.appendChild(star);
+    }
+
+    // 2. Responsive top lights
+    const lightsContainer = document.getElementById('lights');
+    function renderLights() {
+      lightsContainer.innerHTML = '';
+      const count = Math.max(8, Math.min(26, Math.floor(window.innerWidth / 42)));
+      for (let i = 0; i < count; i++) {
+        const bulb = document.createElement('div');
+        bulb.className = 'bulb';
+        lightsContainer.appendChild(bulb);
+      }
+    }
+    renderLights();
+    window.addEventListener('resize', renderLights);
+
+    // 3. Falling snowflakes
+    const flakes = ['❄', '❅', '✦', '•'];
+    function spawnSnow() {
+      const el = document.createElement('div');
+      el.className = 'snowflake';
+      el.textContent = flakes[Math.floor(Math.random() * flakes.length)];
+      el.style.left = Math.random() * 100 + 'vw';
+      el.style.fontSize = (Math.random() * 14 + 12) + 'px';
+      el.style.opacity = (Math.random() * 0.55 + 0.4).toFixed(2);
+      const duration = (Math.random() * 4.5 + 5.5).toFixed(2);
+      el.style.animationDuration = duration + 's';
+      document.body.appendChild(el);
+      setTimeout(() => el.remove(), duration * 1000);
+    }
+    setInterval(spawnSnow, 160);
+    for (let i = 0; i < 24; i++) setTimeout(spawnSnow, i * 90);
+
+    // 4. Burst hearts helper
+    function launchHearts(originEl, total = 24) {
+      const rect = originEl.getBoundingClientRect();
+      const burstEmojis = ['❤️', '💖', '🎄', '✨', '❄️', '🥰', '🎁'];
+      for (let i = 0; i < total; i++) {
+        const heart = document.createElement('div');
+        heart.className = 'heart-burst';
+        heart.textContent = burstEmojis[Math.floor(Math.random() * burstEmojis.length)];
+        heart.style.left = (rect.left + Math.random() * rect.width) + 'px';
+        heart.style.top = (rect.top + (Math.random() * 16 - 8)) + 'px';
+        document.body.appendChild(heart);
+        setTimeout(() => heart.remove(), 1500);
+      }
+    }
+
+    // 5. Password logic
+    const pwForm = document.getElementById('pwForm');
+    const pwInput = document.getElementById('pwInput');
+    const toggleEye = document.getElementById('toggleEye');
+    const hintBtn = document.getElementById('hintBtn');
+    const feedbackMsg = document.getElementById('feedbackMsg');
+    const lockScreen = document.getElementById('lockScreen');
+    const surpriseScreen = document.getElementById('surpriseScreen');
+
+    toggleEye.addEventListener('click', () => {
+      const isPass = pwInput.type === 'password';
+      pwInput.type = isPass ? 'text' : 'password';
+      toggleEye.textContent = isPass ? '🙈' : '👁️';
+    });
+
+    hintBtn.addEventListener('click', () => {
+      feedbackMsg.textContent = PASSWORD_HINT;
+      feedbackMsg.classList.add('hint-active');
+    });
+
+    pwForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const entered = pwInput.value.trim().toLowerCase();
+
+      if (entered === SECRET_PASSWORD.toLowerCase()) {
+        launchHearts(lockScreen, 30);
+        lockScreen.classList.add('hidden');
+        surpriseScreen.classList.remove('hidden');
+      } else {
+        feedbackMsg.classList.remove('hint-active');
+        feedbackMsg.textContent = 'Oops! Wrong password, try again my love 😅💔';
+        lockScreen.classList.remove('shake');
+        void lockScreen.offsetWidth;
+        lockScreen.classList.add('shake');
+        pwInput.select();
+      }
+    });
+
+    // 6. Extra gift reveal
+    const openGiftBtn = document.getElementById('openGiftBtn');
+    const surpriseBox = document.getElementById('surpriseBox');
+    const surpriseText = document.getElementById('surpriseText');
+    let giftOpened = false;
+
+    openGiftBtn.addEventListener('click', () => {
+      surpriseBox.classList.add('show');
+      openGiftBtn.textContent = '💖 Sent All My Love to You Again!';
+      launchHearts(openGiftBtn, 24);
+
+      if (!giftOpened) {
+        giftOpened = true;
+        surpriseText.textContent = '';
+        let i = 0;
+        const interval = setInterval(() => {
+          surpriseText.textContent += EXTRA_GIFT_MSG.charAt(i);
+          i++;
+          if (i >= EXTRA_GIFT_MSG.length) clearInterval(interval);
+        }, 25);
+      }
+    });
+  </script>
+</body>
+</html>
